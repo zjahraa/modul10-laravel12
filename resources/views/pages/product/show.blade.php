@@ -25,7 +25,7 @@
         </div>
         <div class="card-body">
             <div class="table-responsive">
-                <table class="table table-bordered table-striped">
+                <table class="table table-bordered table-striped align-middle">
                     <thead>
                         <tr>
                             <th scope="col">No</th>
@@ -44,7 +44,7 @@
                                 <td>Rp. {{ number_format($item->price_product, 0, ',', '.') }}</td>
                                 <td>{{ $item->stock_product }} pcs</td>
                                 <td>{{ $item->desc_product }}</td>
-                                <td>
+                                <td class="text-nowrap">
                                     <a href="/product/{{ $item->id_product }}" class="btn btn-info btn-sm">Detail</a>
                                     <a href="/product/{{ $item->id_product }}/edit" class="btn btn-warning btn-sm">Edit</a>
                                     <form action="/product/{{ $item->id_product }}" method="POST" class="d-inline" onsubmit="return confirm('Yakin hapus produk ini?')">
@@ -63,8 +63,17 @@
                 </table>
             </div>
 
-            <div class="mt-3">
-                {{ $data_produk->links() }}
+            <div class="mt-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
+                <div>
+                    <small class="text-muted">
+                        Halaman: {{ $data_produk->currentPage() }} |
+                        Jumlah Data: {{ $data_produk->total() }} |
+                        Data Per Halaman: {{ $data_produk->perPage() }}
+                    </small>
+                </div>
+                <div>
+                    {{ $data_produk->links('pagination::bootstrap-5') }}
+                </div>
             </div>
         </div>
     </div>

@@ -4,8 +4,9 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\SapaController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\MahasiswaController;
+use App\Http\Controllers\CategoryController;
 
-
+Route::resource('category', CategoryController::class);
 Route::get('/mahasiswa', [MahasiswaController::class, 'index']);
 Route::get('/sapa', [SapaController::class, 'index']);
 // Route::get('/product', [ProductController::class, 'getProduct']);
